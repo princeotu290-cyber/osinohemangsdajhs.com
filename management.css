@@ -1,0 +1,167 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    --navy: #143d64;
+    --blue: #1f6fb2;
+    --green: #198754;
+    --background: #f3f6fa;
+    --border: #dce4ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: #17202a;
+}
+
+.topbar {
+    height: 68px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy);
+}
+
+.brand { color: white; font-weight: 700; text-decoration: none; }
+
+.back-link {
+    color: white;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-decoration: none;
+}
+
+.dashboard { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 68px); }
+
+.sidebar {
+    padding: 24px 14px;
+    background: white;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-label {
+    margin: 0 10px 12px;
+    color: #718096;
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sidebar-item {
+    width: 100%;
+    display: block;
+    margin: 3px 0;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #334155;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sidebar-item.active { background: #e8f1fa; color: var(--navy); font-weight: 700; }
+
+.content { padding: 34px; min-width: 0; }
+.view { display: none; }
+.view.active { display: block; }
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 { margin: 3px 0 0; }
+.eyebrow { margin: 0; color: var(--blue); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.status { padding: 6px 10px; border-radius: 999px; background: #fff3cd; color: #795b00; font-size: .82rem; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.stats article, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(20,61,100,.05);
+}
+
+.stats article { padding: 20px; display: grid; gap: 8px; }
+.stats article span { color: #64748b; }
+.stats article strong { font-size: 1.55rem; }
+.panel { padding: 20px; margin-bottom: 18px; }
+.panel h2 { margin-top: 0; }
+
+.quick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.quick-actions button, .quick-actions a, .entry-form button {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    background: var(--blue);
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.entry-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.entry-form label { display: grid; gap: 7px; font-weight: 700; }
+.entry-form input, .entry-form textarea, .entry-form select {
+    width: 100%;
+    border: 1px solid #bdc8d4;
+    border-radius: 5px;
+    padding: 9px;
+    font: inherit;
+}
+
+.entry-form button { justify-self: start; }
+
+.table-wrap { overflow-x: auto; background: white; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: #f8fafc; }
+
+.delete { border: 0; border-radius: 5px; padding: 6px 9px; background: #fee2e2; color: #991b1b; cursor: pointer; }
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: #1f2937;
+    color: white;
+    transition: .2s;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 760px) {
+    .dashboard { grid-template-columns: 1fr; }
+    .sidebar { display: flex; gap: 4px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    .sidebar-label { display: none; }
+    .sidebar-item { width: auto; white-space: nowrap; }
+    .content { padding: 22px 16px; }
+    .stats { grid-template-columns: 1fr; }
+    .entry-form { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management - Hemang S.D.A J.H.S</title>
+    <link rel="stylesheet" href="management.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="otu 1.html">Hemang S.D.A J.H.S</a>
+        <a class="back-link" href="otu 1.html">View website</a>
+    </header>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <p class="sidebar-label">Management</p>
+            <button class="sidebar-item active" type="button" data-view="overview">Overview</button>
+            <button class="sidebar-item" type="button" data-view="announcements">Announcements</button>
+            <button class="sidebar-item" type="button" data-view="users">Users</button>
+            <a class="sidebar-item" href="otu 4.html">School settings</a>
+        </aside>
+
+        <main class="content">
+            <section class="view active" id="overview">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Administrator area</p>
+                        <h1>Website overview</h1>
+                    </div>
+                    <span class="status">Local demo</span>
+                </div>
+
+                <div class="stats">
+                    <article><span>Announcements</span><strong id="announcement-count">0</strong></article>
+                    <article><span>Users</span><strong id="user-count">0</strong></article>
+                    <article><span>Website</span><strong>Active</strong></article>
+                </div>
+
+                <article class="panel">
+                    <h2>Quick actions</h2>
+                    <div class="quick-actions">
+                        <button type="button" data-go="announcements">Create announcement</button>
+                        <button type="button" data-go="users">Manage users</button>
+                        <a href="otu 4.html">Open school settings</a>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" id="announcements">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Website content</p>
+                        <h1>Announcements</h1>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <form id="announcement-form" class="entry-form">
+                        <label>Announcement title
+                            <input name="title" required>
+                        </label>
+                        <label>Details
+                            <textarea name="details" rows="3" required></textarea>
+                        </label>
+                        <button type="submit">Add announcement</button>
+                    </form>
+                </article>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Details</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="announcement-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="users">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Website access</p>
+                        <h1>Users</h1>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <form id="user-form" class="entry-form">
+                        <label>User name
+                            <input name="name" required>
+                        </label>
+                        <label>Email
+                            <input name="email" type="email" required>
+                        </label>
+                        <label>Role
+                            <select name="role">
+                                <option>Administrator</option>
+                                <option>Teacher</option>
+                                <option>Student</option>
+                            </select>
+                        </label>
+                        <button type="submit">Add user</button>
+                    </form>
+                </article>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const storageKey = "hemang-management";
+        const defaults = {
+            announcements: [{ title: "Welcome", details: "The school website management area is ready." }],
+            users: [{ name: "Mr. Prince Otu", email: "princeotu290@gmail.com", role: "Administrator" }]
+        };
+        let data = JSON.parse(localStorage.getItem(storageKey) || "null") || defaults;
+
+        const save = () => localStorage.setItem(storageKey, JSON.stringify(data));
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) =>
+            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+
+        function showView(viewId) {
+            document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === viewId));
+            document.querySelectorAll(".sidebar-item[data-view]").forEach((item) =>
+                item.classList.toggle("active", item.dataset.view === viewId));
+        }
+
+        function toast(message) {
+            const element = document.getElementById("toast");
+            element.textContent = message;
+            element.classList.add("show");
+            setTimeout(() => element.classList.remove("show"), 2200);
+        }
+
+        function render() {
+            document.getElementById("announcement-count").textContent = data.announcements.length;
+            document.getElementById("user-count").textContent = data.users.length;
+
+            document.getElementById("announcement-list").innerHTML = data.announcements.map((item, index) =>
+                `<tr><td>${escapeHtml(item.title)}</td><td>${escapeHtml(item.details)}</td><td><button class="delete" type="button" data-announcement="${index}">Delete</button></td></tr>`
+            ).join("") || '<tr><td colspan="3">No announcements yet.</td></tr>';
+
+            document.getElementById("user-list").innerHTML = data.users.map((item, index) =>
+                `<tr><td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.email)}</td><td>${escapeHtml(item.role)}</td><td><button class="delete" type="button" data-user="${index}">Delete</button></td></tr>`
+            ).join("") || '<tr><td colspan="4">No users yet.</td></tr>';
+        }
+
+        document.querySelectorAll(".sidebar-item[data-view]").forEach((item) =>
+            item.addEventListener("click", () => showView(item.dataset.view)));
+        document.querySelectorAll("[data-go]").forEach((item) =>
+            item.addEventListener("click", () => showView(item.dataset.go)));
+
+        document.getElementById("announcement-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            data.announcements.push({ title: form.get("title"), details: form.get("details") });
+            save();
+            event.currentTarget.reset();
+            render();
+            toast("Announcement added.");
+        });
+
+        document.getElementById("user-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            data.users.push({ name: form.get("name"), email: form.get("email"), role: form.get("role") });
+            save();
+            event.currentTarget.reset();
+            render();
+            toast("User added.");
+        });
+
+        document.addEventListener("click", (event) => {
+            if (event.target.dataset.announcement !== undefined) {
+                data.announcements.splice(Number(event.target.dataset.announcement), 1);
+                save();
+                render();
+                toast("Announcement deleted.");
+            }
+            if (event.target.dataset.user !== undefined) {
+                data.users.splice(Number(event.target.dataset.user), 1);
+                save();
+                render();
+                toast("User deleted.");
+            }
+        });
+
+        render();
+    </script>
+</body>
+
+</html>

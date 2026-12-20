@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Portal Login</title>
+    <link rel="stylesheet" href="otu 2.css">
+</head>
+
+<body>
+    <main class="login-wrapper">
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="school-brand">
+                <div class="school-logo" aria-hidden="true">S</div>
+                <div>
+                    <h1 id="login-title">School Portal</h1>
+                    <p>Student and Staff Login</p>
+                </div>
+            </div>
+
+            <form id="login-form">
+                <label for="email">Email or Student Name</label>
+                <input id="email" name="email" type="text" autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    <button id="toggle-password" type="button" aria-label="Show password">Show</button>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button class="login-button" type="submit">Log In</button>
+                <p id="form-message" class="form-message" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("login-form");
+        const password = document.getElementById("password");
+        const togglePassword = document.getElementById("toggle-password");
+        const message = document.getElementById("form-message");
+
+        togglePassword.addEventListener("click", () => {
+            const showing = password.type === "text";
+            password.type = showing ? "password" : "text";
+            togglePassword.textContent = showing ? "Show" : "Hide";
+            togglePassword.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventEvent;
+            message.textContent = "Login submitted. Connect this form to your school's authentication system.";
+        });
+    </script>
+</body>
+
+</html>

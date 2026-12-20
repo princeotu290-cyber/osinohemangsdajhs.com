@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEMANG S.D.A J.H.S</title>
+    <link rel="stylesheet" href="otu 1.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Welcome to Hemang S.D.A J.H.S</h1>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="otu 1.html" class="active">Home</a>
+        <a href="otu 3.html">About</a>
+        <a href="otu 2.html">Log In</a>
+        <a href="management.html">Management</a>
+        <a href="otu 4.html">Settings</a>
+    </nav>
+
+    <main>
+        <section class="quick-links" aria-labelledby="resources-title">
+            <h2 id="resources-title">Student &amp; Teacher Resources</h2>
+
+            <div class="button-grid">
+                <a class="action-button" href="https://syllabusgh.com/" target="_blank" rel="noopener noreferrer">
+                    BECE Past Questions
+                </a>
+
+                <a class="action-button" href="https://app.syllabusgh.com/" target="_blank" rel="noopener noreferrer">
+                    Quizzes for Students &amp; Teachers
+                </a>
+
+                <a class="action-button whatsapp-button" href="https://wa.me/233246418847" target="_blank"
+                    rel="noopener noreferrer">
+                    WhatsApp Contact
+                </a>
+
+                <a class="action-button" href="#administrator-form">
+                    Text the Administrator
+                </a>
+            </div>
+        </section>
+
+        <section class="admin-message" id="administrator-form">
+            <h2>Message the Administrator</h2>
+            <p>Complete the form and continue in WhatsApp.</p>
+
+            <form id="whatsapp-form" action="contact.php" method="post">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" required>
+
+                <label for="role">I am a</label>
+                <select id="role" name="role" required>
+                    <option value="">Select one</option>
+                    <option>Student</option>
+                    <option>Parent/Guardian</option>
+                    <option>Teacher</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit" class="submit-button">Send via WhatsApp</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

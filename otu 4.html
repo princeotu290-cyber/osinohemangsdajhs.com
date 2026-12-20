@@ -1,0 +1,162 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Settings</title>
+    <link rel="stylesheet" href="otu 4.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <a class="brand" href="otu 1.html">Hemang S.D.A J.H.S</a>
+            <p>School administration</p>
+        </div>
+        <a class="back-link" href="otu 1.html">Back to home</a>
+    </header>
+
+    <main class="settings-layout">
+        <aside class="settings-nav" aria-label="Settings sections">
+            <h1>Settings</h1>
+            <button class="nav-item active" type="button" data-section="general">General</button>
+            <button class="nav-item" type="button" data-section="account">Account</button>
+            <button class="nav-item" type="button" data-section="notifications">Notifications</button>
+            <button class="nav-item" type="button" data-section="appearance">Appearance</button>
+        </aside>
+
+        <div class="settings-content">
+            <section class="settings-section active" id="general" aria-labelledby="general-title">
+                <h2 id="general-title">General</h2>
+                <p class="section-description">School Information.</p>
+
+                <form class="settings-form" id="general-form">
+                    <div class="form-grid">
+                        <label>
+                            School name
+                            <input type="text" name="schoolName" value="Hemang S.D.A J.H.S">
+                        </label>
+                        <label>
+                            School phone
+                            <input type="tel" name="phone" placeholder="+233 246 4188 47">
+                        </label>
+                        <label class="full-width">
+                            School address
+                            <input type="text" name="address" placeholder="P.O Box 47,Osino.Ghana">
+                        </label>
+                        <label>
+                            Academic year
+                            <select name="academicYear">
+                                <option>2025 / 2026</option>
+                                <option>2026 / 2027</option>
+                            </select>
+                        </label>
+                        <label>
+                            Time zone
+                            <select name="timezone">
+                                <option>GMT (Accra)</option>
+                                <option>UTC</option>
+                            </select>
+                        </label>
+
+                </form>
+            </section>
+
+            <section class="settings-section" id="account" aria-labelledby="account-title">
+                <h2 id="account-title">Account</h2>
+                <p class="section-description">Administrator Account.</p>
+                <form class="settings-form" id="account-form">
+                    <div class="form-grid">
+                        <label>
+                            Administrator name
+                            <input type="text" name="adminName" value=" Mr.Prince Otu">
+                        </label>
+                        <label>
+                            Email address
+                            <input type="email" name="email" value="princeotu290@gmail.com">
+                        </label>
+
+                    </div>
+
+
+                </form>
+            </section>
+
+            <section class="settings-section" id="notifications" aria-labelledby="notifications-title">
+                <h2 id="notifications-title">Notifications</h2>
+                <p class="section-description">Choose how the school account receives updates.</p>
+                <div class="option-list">
+                    <label class="option-row">
+                        <span>
+                            <strong>Attendance alerts</strong>
+                            <small>Notify staff about unusual attendance records.</small>
+                        </span>
+                        <input type="checkbox" checked>
+                    </label>
+                    <label class="option-row">
+                        <span>
+                            <strong>Exam reminders</strong>
+                            <small>Receive reminders before examination dates.</small>
+                        </span>
+                        <input type="checkbox" checked>
+                    </label>
+                    <label class="option-row">
+                        <span>
+                            <strong>Weekly summary</strong>
+                            <small>Send a weekly report to administrators.</small>
+                        </span>
+                        <input type="checkbox">
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section" id="appearance" aria-labelledby="appearance-title">
+                <h2 id="appearance-title">Appearance</h2>
+                <p class="section-description">Customize the appearance of this settings page.</p>
+                <div class="theme-options" role="radiogroup" aria-label="Theme">
+                    <label>
+                        <input type="radio" name="theme" value="light" checked>
+                        Light
+                    </label>
+                    <label>
+                        <input type="radio" name="theme" value="dark">
+                        Dark
+                    </label>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Settings saved.</div>
+
+    <script>
+        const navItems = document.querySelectorAll(".nav-item");
+        const sections = document.querySelectorAll(".settings-section");
+
+        navItems.forEach((item) => {
+            item.addEventListener("click", () => {
+                navItems.forEach((navItem) => navItem.classList.remove("active"));
+                sections.forEach((section) => section.classList.remove("active"));
+                item.classList.add("active");
+                document.getElementById(item.dataset.section).classList.add("active");
+            });
+        });
+
+        const toast = document.getElementById("toast");
+        let toastTimer;
+        document.querySelectorAll(".settings-form").forEach((form) => {
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                clearTimeout(toastTimer);
+                toast.classList.add("show");
+                toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+            });
+        });
+
+        document.querySelectorAll('input[name="theme"]').forEach((themeInput) => {
+            themeInput.addEventListener("change", () => {
+                document.body.classList.toggle("dark", themeInput.value === "dark" && themeInput.checked);
+            });
+        });
+    </script>
+</body>
+
+</html>
